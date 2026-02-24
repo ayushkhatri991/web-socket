@@ -6,9 +6,9 @@ export const getMessage =async(req,res)=>{
      const sender = req.user._id;
 
      const message = await messageModel.find
-     ({$or:[{sender:sender, receiver:id},
-        {sender:id,receiver:sender}]})
-     .populate("sender").populate("receiver");
+     ({$or:[{sender:sender, reciver:id},
+        {sender:id,reciver:sender}]})
+     .populate("sender").populate("reciver");
 
      res.status(201).json({
         message:"Message Fetched Successfully",
